@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Order Details</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<h1>📋 Order Details</h1>
+
+<p>DineFlow Restaurant</p>
+
+</div>
+
+</header>
+
+<div class="order-details">
+
+<h2>
+
+Order #{{ order.id }}
+
+</h2>
+
+<hr>
+
+<p><b>Customer:</b> {{ order.customer_name }}</p>
+
+<p><b>Mobile:</b> {{ order.mobile }}</p>
+
+<p><b>Table:</b> {{ order.table_number }}</p>
+
+<p><b>Status:</b> {{ order.status }}</p>
+
+<p><b>Special Note:</b> {{ order.special_note }}</p>
+
+<hr>
+
+<h3>Ordered Items</h3>
+
+<table>
+
+<tr>
+
+<th>Food</th>
+
+<th>Qty</th>
+
+<th>Price</th>
+
+</tr>
+
+{% for item in items %}
+
+<tr>
+
+<td>{{ item.food_name }}</td>
+
+<td>{{ item.quantity }}</td>
+
+<td>₹{{ item.price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<hr>
+
+<h2>
+
+Grand Total :
+
+₹{{ order.order_total }}
+
+</h2>
+
+<a href="/orders">
+
+<button>
+
+⬅ Back
+
+</button>
+
+</a>
+
+</div>
+
+</body>
+
+</html>

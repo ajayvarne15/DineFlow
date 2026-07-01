@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>DineFlow Orders</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<h1>📦 Orders</h1>
+
+<p>DineFlow Restaurant</p>
+
+</div>
+
+</header>
+
+<div class="orders-page">
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Customer</th>
+
+<th>Table</th>
+
+<th>Mobile</th>
+
+<th>Total</th>
+
+<th>Status</th>
+
+<th>Time</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for order in orders %}
+
+<tr>
+
+<td>{{ order.id }}</td>
+
+<td>{{ order.customer_name }}</td>
+
+<td>{{ order.table_number }}</td>
+
+<td>{{ order.mobile }}</td>
+
+<td>₹{{ order.order_total }}</td>
+
+<td>{{ order.status }}</td>
+
+<td>{{ order.created_at }}</td>
+
+<td>
+
+<a href="/order/{{ order.id }}">
+
+<button>
+
+View
+
+</button>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Edit Inventory</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="checkout-box">
+
+<h1>✏ Edit Inventory</h1>
+
+<form method="POST">
+
+<input
+type="text"
+name="item_name"
+value="{{ item.item_name }}"
+required>
+
+<input
+type="number"
+step="0.01"
+name="quantity"
+value="{{ item.quantity }}"
+required>
+
+<select name="unit">
+
+<option {% if item.unit=="Kg" %}selected{% endif %}>Kg</option>
+
+<option {% if item.unit=="Litre" %}selected{% endif %}>Litre</option>
+
+<option {% if item.unit=="Piece" %}selected{% endif %}>Piece</option>
+
+<option {% if item.unit=="Bottle" %}selected{% endif %}>Bottle</option>
+
+</select>
+
+<input
+type="number"
+step="0.01"
+name="minimum_stock"
+value="{{ item.minimum_stock }}"
+required>
+
+<button>
+
+💾 Update Inventory
+
+</button>
+
+</form>
+
+<br>
+
+<a href="/inventory">
+
+<button class="edit-btn">
+
+⬅ Back
+
+</button>
+
+</a>
+
+</div>
+
+</body>
+
+</html>

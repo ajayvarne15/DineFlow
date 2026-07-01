@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DineFlow | Restaurant</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="logo">
+
+<h1>🍽 DineFlow</h1>
+
+<p>Fresh • Fast • Delicious</p>
+
+</div>
+
+<div class="search">
+
+<input
+type="text"
+id="search"
+placeholder="Search your favourite food..."
+onkeyup="searchFood()">
+
+</div>
+
+<div class="cart-top">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+<span id="count">0</span>
+
+|
+
+₹ <span id="total">0</span>
+
+</div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-left">
+
+
+<a href="#menu">
+
+
+</a>
+
+</div>
+
+<!--<div class="hero-right">
+
+    <img
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVbjkpL9tWvnuOtn5aYkEvJvCQ9qA9HEFVEwizRkq09A&s=10"
+        alt="Restaurant">
+
+</div>>-->
+
+</section>
+
+<!-- ================= CATEGORY ================= -->
+
+<nav>
+
+<button onclick="filterFood('all')">
+
+All
+
+</button>
+
+<button onclick="filterFood('Pizza')">
+
+🍕
+
+Pizza
+
+</button>
+
+<button onclick="filterFood('Burger')">
+
+🍔
+
+Burger
+
+</button>
+
+<button onclick="filterFood('Chicken')">
+
+🍗
+
+Chicken
+
+</button>
+
+<button onclick="filterFood('Rice')">
+
+🍚
+
+Rice
+
+</button>
+
+<button onclick="filterFood('Drinks')">
+
+🥤
+
+Drinks
+
+</button>
+
+<button onclick="filterFood('Dessert')">
+
+🍰
+
+Dessert
+
+</button>
+
+</nav>
+
+<!-- ================= MENU ================= -->
+
+<section
+class="container"
+id="menu">
+
+<div class="foods">
+
+{% for food in foods %}
+
+<div
+class="card food-card"
+
+data-name="{{ food.name|lower }}"
+
+data-category="{{ food.category }}">
+
+<div class="image-box">
+
+<img
+src="{{ url_for('static', filename='images/' + food.image) }}"
+alt="{{ food.name }}">
+
+<div class="wishlist">
+
+<i class="fa-regular fa-heart"></i>
+
+</div>
+
+</div>
+
+<div class="card-content">
+
+<h2>
+
+{{ food.name }}
+
+</h2>
+
+<p class="category">
+
+{{ food.category }}
+
+</p>
+
+<div class="rating">
+
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+<i class="fa-solid fa-star"></i>
+
+<span>
+
+(4.9)
+
+</span>
+
+</div>
+
+<div class="price-row">
+
+<h3>
+
+₹{{ food.price }}
+
+</h3>
+
+<button
+class="cart-btn"
+onclick="addCart('{{ food.name }}', {{ food.price }})">
+
+<i class="fa-solid fa-cart-plus"></i>
+
+Add
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- ================= CART ================= -->
+
+<aside class="cart-panel">
+
+<h2>
+
+🛒 Your Cart
+
+</h2>
+
+<hr>
+
+<div id="cart-items">
+
+<p>
+
+No food added.
+
+</p>
+
+</div>
+
+<hr>
+
+<h3>
+
+Items :
+
+<span id="count2">
+
+0
+
+</span>
+
+</h3>
+
+<h3>
+
+Total :
+
+₹
+
+<span id="total2">
+
+0
+
+</span>
+
+</h3>
+
+<a href="/checkout" onclick="prepareCheckout()">
+
+<button class="checkout">
+
+Proceed to Checkout
+
+</button>
+
+</a>
+
+</aside>
+
+</section>
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+<div class="footer-container">
+
+<div class="footer-box">
+
+<h2>🍽 DineFlow</h2>
+
+<p>
+Fresh Food • Fast Delivery • Premium Taste
+</p>
+
+</div>
+
+<div class="footer-box">
+
+<h3>Quick Links</h3>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+
+<li><a href="#menu">Menu</a></li>
+
+<li><a href="/checkout">Checkout</a></li>
+
+<li><a href="/admin">Admin</a></li>
+
+</ul>
+
+</div>
+
+<div class="footer-box">
+
+<h3>Contact</h3>
+
+<p>📞 +91 98765 43210</p>
+
+<p>📧 dineflow@gmail.com</p>
+
+<p>📍 Hyderabad, India</p>
+
+</div>
+
+<div class="footer-box">
+
+<h3>Follow Us</h3>
+
+<div class="social">
+
+<i class="fa-brands fa-facebook"></i>
+
+<i class="fa-brands fa-instagram"></i>
+
+<i class="fa-brands fa-x-twitter"></i>
+
+<i class="fa-brands fa-youtube"></i>
+
+</div>
+
+</div>
+
+</div>
+
+<hr>
+
+<p class="copyright">
+
+© 2026 DineFlow. All Rights Reserved.
+
+</p>
+
+</footer>
+
+<button id="topBtn">
+
+↑
+
+</button>
+<a href="/track">
+
+<button class="edit-btn">
+
+<i class="fa-solid fa-location-dot"></i>
+
+Track Order
+
+</button>
+
+</a>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+<script>
+
+const topBtn = document.getElementById("topBtn");
+
+window.onscroll = function(){
+
+if(document.documentElement.scrollTop > 300){
+topBtn.style.display="block";
+}
+else{
+topBtn.style.display="none";
+}
+
+}
+
+topBtn.onclick=function(){
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

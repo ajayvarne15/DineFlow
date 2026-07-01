@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Payment Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<h1>💳 Payment Dashboard</h1>
+
+<p>DineFlow Restaurant</p>
+
+</div>
+
+<div class="cart-top">
+
+<a href="/admin">
+
+<button class="edit-btn">
+
+← Dashboard
+
+</button>
+
+</a>
+
+</div>
+
+</header>
+
+<section class="dashboard">
+
+<div class="dash-card">
+
+<i class="fa-solid fa-money-bill-wave"></i>
+
+<h2>₹{{ cash.amount }}</h2>
+
+<p>Cash Payments ({{ cash.total }})</p>
+
+</div>
+
+<div class="dash-card">
+
+<i class="fa-brands fa-google-pay"></i>
+
+<h2>₹{{ upi.amount }}</h2>
+
+<p>UPI Payments ({{ upi.total }})</p>
+
+</div>
+
+<div class="dash-card">
+
+<i class="fa-solid fa-credit-card"></i>
+
+<h2>₹{{ card.amount }}</h2>
+
+<p>Card Payments ({{ card.total }})</p>
+
+</div>
+
+<div class="dash-card">
+
+<i class="fa-solid fa-clock"></i>
+
+<h2>₹{{ pending.amount }}</h2>
+
+<p>Pending Payments ({{ pending.total }})</p>
+
+</div>
+
+<div class="dash-card">
+
+<i class="fa-solid fa-indian-rupee-sign"></i>
+
+<h2>₹{{ revenue }}</h2>
+
+<p>Total Revenue</p>
+
+</div>
+
+</section>
+
+<div class="orders-page">
+
+<h2>Payment Summary</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Method</th>
+
+<th>Orders</th>
+
+<th>Amount</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>💵 Cash</td>
+
+<td>{{ cash.total }}</td>
+
+<td>₹{{ cash.amount }}</td>
+
+</tr>
+
+<tr>
+
+<td>📱 UPI</td>
+
+<td>{{ upi.total }}</td>
+
+<td>₹{{ upi.amount }}</td>
+
+</tr>
+
+<tr>
+
+<td>💳 Card</td>
+
+<td>{{ card.total }}</td>
+
+<td>₹{{ card.amount }}</td>
+
+</tr>
+
+<tr>
+
+<td>⏳ Pending</td>
+
+<td>{{ pending.total }}</td>
+
+<td>₹{{ pending.amount }}</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</body>
+
+</html>

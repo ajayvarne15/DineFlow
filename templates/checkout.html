@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DineFlow | Checkout</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<h1>🍽 DineFlow</h1>
+
+<p>Secure Checkout</p>
+
+</div>
+
+</header>
+
+<div class="checkout-container">
+
+<!-- Left -->
+
+<div class="checkout-box">
+
+<h2>
+
+Customer Details
+
+</h2>
+
+<form action="/success" method="POST">
+
+<input
+type="text"
+name="customer"
+placeholder="Full Name"
+required>
+
+<input
+type="text"
+name="mobile"
+placeholder="Mobile Number"
+required>
+
+<input
+type="number"
+name="table"
+placeholder="Table Number"
+required>
+
+<textarea
+name="note"
+placeholder="Special Instructions"></textarea>
+
+<input
+type="hidden"
+name="cart_data"
+id="cart_data">
+
+<input
+type="hidden"
+name="total"
+id="orderTotal">
+
+<button class="place-btn">
+
+Place Order
+
+</button>
+
+</form>
+
+</div>
+
+<!-- Right -->
+
+<div class="summary-box">
+
+<h2>
+
+🛒 Order Summary
+
+</h2>
+
+<hr>
+
+<div id="summary-items">
+
+</div>
+
+<hr>
+
+<h3>
+
+Total :
+
+₹ <span id="summary-total">
+
+0
+
+</span>
+
+</h3>
+
+</div>
+
+</div>
+<label>Payment Method</label>
+
+<select name="payment_method" required>
+
+    <option value="Cash">Cash</option>
+
+    <option value="UPI">UPI</option>
+
+    <option value="Card">Card</option>
+
+</select>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || {};
+
+let total =
+localStorage.getItem("total") || 0;
+
+document.getElementById("cart_data").value =
+JSON.stringify(cart);
+
+document.getElementById("orderTotal").value =
+total;
+
+let summary =
+document.getElementById("summary-items");
+
+for(let name in cart){
+
+summary.innerHTML += `
+
+<div class="cart-row">
+
+<div>
+
+<strong>${name}</strong>
+
+</div>
+
+<div>
+
+${cart[name].qty} × ₹${cart[name].price}
+
+</div>
+
+</div>
+
+`;
+
+}
+
+document.getElementById("summary-total").innerHTML =
+total;
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,174 @@
+\<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DineFlow Table Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <h1>🍽 Table Management</h1>
+
+        <p>DineFlow Restaurant</p>
+
+    </div>
+
+    <div class="cart-top">
+
+        <a href="/admin">
+
+            <button class="edit-btn">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Dashboard
+
+            </button>
+
+        </a>
+
+    </div>
+
+</header>
+
+<!-- Generate QR Button -->
+
+<div style="text-align:center; margin:25px;">
+
+    <a href="/generate_qr">
+
+        <button class="edit-btn">
+
+            <i class="fa-solid fa-qrcode"></i>
+
+            Generate QR Codes
+
+        </button>
+
+    </a>
+
+</div>
+
+<div class="table-grid">
+
+{% for table in tables %}
+
+<div class="table-card">
+
+    <h2>
+
+        <i class="fa-solid fa-chair"></i>
+
+        Table {{ table.table_number }}
+
+    </h2>
+
+    <p>
+
+        👥 Capacity :
+        <strong>{{ table.capacity }}</strong>
+
+    </p>
+
+    <!-- QR Code -->
+
+    <img
+        src="{{ url_for('static', filename='qr/table_' + table.table_number|string + '.png') }}"
+        width="150"
+        style="margin:15px 0;border-radius:12px;border:2px solid #ddd;">
+
+    <p>
+
+        Scan to Order
+
+    </p>
+
+    <!-- Current Status -->
+
+    {% if table.status == "Available" %}
+
+        <h3 class="ready">
+
+            🟢 Available
+
+        </h3>
+
+    {% elif table.status == "Occupied" %}
+
+        <h3 class="pending">
+
+            🔴 Occupied
+
+        </h3>
+
+    {% else %}
+
+        <h3 class="preparing">
+
+            🟡 Reserved
+
+        </h3>
+
+    {% endif %}
+
+    <hr>
+
+    <div class="table-buttons">
+
+        <a href="/update_table_status/{{ table.id }}/Available">
+
+            <button class="edit-btn">
+
+                🟢 Available
+
+            </button>
+
+        </a>
+
+        <a href="/update_table_status/{{ table.id }}/Occupied">
+
+            <button class="delete-btn">
+
+                🔴 Occupied
+
+            </button>
+
+        </a>
+
+        <a href="/update_table_status/{{ table.id }}/Reserved">
+
+            <button class="checkout">
+
+                🟡 Reserved
+
+            </button>
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+
+</html>

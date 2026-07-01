@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>DineFlow Kitchen</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<h1>👨‍🍳 DineFlow Kitchen</h1>
+
+<p>Kitchen Dashboard</p>
+
+</div>
+
+<div class="cart-top">
+
+<i class="fa-solid fa-fire-burner"></i>
+
+Chef Panel
+
+</div>
+
+</header>
+
+<section class="kitchen-container">
+
+{% if orders %}
+
+{% for order in orders %}
+
+<div class="order-card">
+
+<div class="order-header">
+
+<h2>
+
+Order #{{ order.id }}
+
+</h2>
+
+{% if order.status=="Pending" %}
+
+<span class="status pending">
+
+🟡 Pending
+
+</span>
+
+{% elif order.status=="Preparing" %}
+
+<span class="status preparing">
+
+🔵 Preparing
+
+</span>
+
+{% else %}
+
+<span class="status ready">
+
+🟢 Ready
+
+</span>
+
+{% endif %}
+
+</div>
+
+<hr>
+
+<p>
+
+<b>Customer :</b>
+
+{{ order.customer_name }}
+
+</p>
+
+<p>
+
+<b>Table :</b>
+
+{{ order.table_number }}
+
+</p>
+
+<p>
+
+<b>Mobile :</b>
+
+{{ order.mobile }}
+
+</p>
+
+<p>
+
+<b>Total :</b>
+
+₹{{ order.order_total }}
+
+</p>
+
+<p>
+
+<b>Special Note :</b>
+
+{{ order.special_note }}
+
+</p>
+
+
+<div class="btn-group">
+
+<a href="/update_status/{{ order.id }}/Preparing">
+
+<button class="prepare-btn">
+
+Preparing
+
+</button>
+
+</a>
+
+<a href="/update_status/{{ order.id }}/Ready">
+
+<button class="ready-btn">
+
+Ready
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+
+<h2>
+
+🍽 No Orders Yet
+
+</h2>
+
+<p>
+
+Waiting for customers...
+
+</p>
+
+</div>
+
+{% endif %}
+
+</section>
+
+<script>
+
+setTimeout(function(){
+
+location.reload();
+
+},10000);
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DineFlow Reports</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+
+        <h1>📊 Reports Dashboard</h1>
+
+        <p>DineFlow Analytics</p>
+
+    </div>
+
+    <div class="cart-top">
+
+        <a href="/admin">
+
+            <button class="edit-btn">
+
+                ← Dashboard
+
+            </button>
+
+        </a>
+
+    </div>
+
+</header>
+
+<!-- Dashboard Cards -->
+
+<section class="dashboard">
+
+    <div class="dash-card">
+
+        <i class="fa-solid fa-money-bill-wave"></i>
+
+        <h2>₹{{ total_revenue }}</h2>
+
+        <p>Total Revenue</p>
+
+    </div>
+
+    <div class="dash-card">
+
+        <i class="fa-solid fa-calendar-day"></i>
+
+        <h2>₹{{ today_revenue }}</h2>
+
+        <p>Today's Revenue</p>
+
+    </div>
+
+    <div class="dash-card">
+
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        <h2>{{ total_orders }}</h2>
+
+        <p>Total Orders</p>
+
+    </div>
+
+    <div class="dash-card">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        <h2>₹{{ average_order }}</h2>
+
+        <p>Average Order</p>
+
+    </div>
+
+    <div class="dash-card">
+
+        <i class="fa-solid fa-star"></i>
+
+        <h2>
+
+            {% if best_food %}
+
+                {{ best_food.food_name }}
+
+            {% else %}
+
+                No Orders
+
+            {% endif %}
+
+        </h2>
+
+        <p>Best Selling Food</p>
+
+    </div>
+
+</section>
+
+<!-- Revenue Chart -->
+
+<div class="orders-page">
+
+    <h2>📈 Revenue Overview</h2>
+
+    <canvas id="salesChart"></canvas>
+
+</div>
+
+<!-- Food Chart -->
+
+<div class="orders-page">
+
+    <h2>🍕 Top Selling Foods</h2>
+
+    <canvas id="foodChart"></canvas>
+
+</div>
+
+<script>
+
+// -----------------------------
+// Revenue Chart
+// -----------------------------
+
+const revenueCtx = document.getElementById("salesChart");
+
+new Chart(revenueCtx, {
+
+    type: "bar",
+
+    data: {
+
+        labels: [
+
+            "Today's Revenue",
+
+            "Remaining Revenue"
+
+        ],
+
+        datasets: [{
+
+            label: "Revenue (₹)",
+
+            data: [
+
+                {{ today_revenue }},
+
+                {{ total_revenue - today_revenue }}
+
+            ]
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                display: false
+
+            }
+
+        }
+
+    }
+
+});
+
+// -----------------------------
+// Top Selling Foods
+// -----------------------------
+
+const foodCtx = document.getElementById("foodChart");
+
+new Chart(foodCtx, {
+
+    type: "bar",
+
+    data: {
+
+        labels: [
+
+            {% for food in top_foods %}
+
+                "{{ food.food_name }}",
+
+            {% endfor %}
+
+        ],
+
+        datasets: [{
+
+            label: "Items Sold",
+
+            data: [
+
+                {% for food in top_foods %}
+
+                    {{ food.total_sold }},
+
+                {% endfor %}
+
+            ]
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                display: false
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DineFlow Settings</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<h1>⚙ Restaurant Settings</h1>
+
+<p>Owner Configuration</p>
+
+</div>
+
+<div class="cart-top">
+
+<a href="/admin">
+
+<button class="edit-btn">
+
+← Dashboard
+
+</button>
+
+</a>
+
+</div>
+
+</header>
+
+<div class="admin-form">
+
+<h2>
+
+<i class="fa-solid fa-gear"></i>
+
+Restaurant Settings
+
+</h2>
+
+<form action="/update_settings"
+      method="POST"
+      enctype="multipart/form-data">
+
+<label>Restaurant Logo</label>
+
+<input
+type="file"
+name="logo">
+<input
+type="text"
+name="restaurant_name"
+value="{{ settings.restaurant_name }}"
+required>
+
+<label>Owner Name</label>
+
+<input
+type="text"
+name="owner_name"
+value="{{ settings.owner_name }}"
+required>
+
+<label>Phone</label>
+
+<input
+type="text"
+name="phone"
+value="{{ settings.phone }}"
+required>
+
+<label>Email</label>
+
+<input
+type="email"
+name="email"
+value="{{ settings.email }}"
+required>
+
+<label>Address</label>
+
+<textarea
+name="address"
+rows="4"
+required>{{ settings.address }}</textarea>
+
+<label>GST</label>
+
+<input
+type="text"
+name="gst"
+value="{{ settings.gst }}">
+<label>Restaurant Logo</label>
+
+<input
+type="file"
+name="logo">
+
+<input
+type="text"
+name="currency"
+value="{{ settings.currency }}">
+
+<button type="submit">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Settings
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DineFlow Customers</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+🍽 Welcome to DineFlow Restaurant
+
+Fresh • Fast • Delicious
+
+[Order Food]
+<header>
+
+    <div class="logo">
+
+        <h1>👥 Customer Management</h1>
+
+        <p>DineFlow Restaurant</p>
+
+    </div>
+
+    <div class="cart-top">
+
+        <a href="/admin">
+
+            <button class="edit-btn">
+
+                ← Dashboard
+
+            </button>
+
+        </a>
+
+    </div>
+    <a href="/reservation">
+    <button class="edit-btn">
+        📅 Reserve Table
+    </button>
+</a>
+
+<a href="/track">
+    <button class="edit-btn">
+        📦 Track Order
+    </button>
+</a>
+
+<a href="/login">
+    <button class="edit-btn">
+        👤 Admin Login
+    </button>
+</a>
+</header>
+
+<div class="orders-page">
+
+    <h2>
+
+        <i class="fa-solid fa-users"></i>
+
+        Customer List
+
+    </h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Customer</th>
+                <th>Mobile</th>
+                <th>Total Orders</th>
+                <th>Total Spent</th>
+                <th>Last Visit</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for customer in customers %}
+
+            <tr>
+
+                <td>{{ customer.customer_name }}</td>
+
+                <td>{{ customer.mobile }}</td>
+
+                <td>{{ customer.total_orders }}</td>
+
+                <td>₹{{ customer.total_spent }}</td>
+
+                <td>{{ customer.last_visit }}</td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+<a href="/reservation">
+    <button class="edit-btn">
+        📅 Reserve Table
+    </button>
+</a>
+
+<a href="/track">
+    <button class="edit-btn">
+        📦 Track Order
+    </button>
+</a>
+
+<a href="/login">
+    <button class="edit-btn">
+        👤 Admin Login
+    </button>
+</a>
+
+</body>
+
+</html>

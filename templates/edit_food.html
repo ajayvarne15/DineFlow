@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Edit Food</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="checkout-box">
+
+<h1>
+
+Edit Food
+
+</h1>
+
+<form method="POST">
+
+<input
+type="text"
+name="name"
+value="{{ food.name }}"
+required>
+
+<select
+name="category">
+
+<option {% if food.category=="Pizza" %}selected{% endif %}>Pizza</option>
+<option {% if food.category=="Burger" %}selected{% endif %}>Burger</option>
+<option {% if food.category=="Chicken" %}selected{% endif %}>Chicken</option>
+<option {% if food.category=="Rice" %}selected{% endif %}>Rice</option>
+<option {% if food.category=="Drinks" %}selected{% endif %}>Drinks</option>
+<option {% if food.category=="Dessert" %}selected{% endif %}>Dessert</option>
+
+</select>
+
+<input
+type="number"
+name="price"
+value="{{ food.price }}"
+required>
+
+<button>
+
+Update Food
+
+</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>

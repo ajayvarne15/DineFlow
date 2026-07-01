@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DineFlow Admin Dashboard</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <h1>🍽 DineFlow Admin</h1>
+        {% if settings %}
+
+    {% if settings.logo %}
+
+        <img src="{{ url_for('static',
+        filename='images/' + settings.logo) }}"
+        width="70">
+
+    {% endif %}
+
+    <h1>{{ settings.restaurant_name }}</h1>
+
+{% else %}
+
+    <h1>🍽 DineFlow Admin</h1>
+
+{% endif %}
+        <p>Restaurant Management System</p>
+    </div>
+
+    <div class="cart-top">
+        <i class="fa-solid fa-user-shield"></i>
+        Administrator
+    </div>
+    <div class="admin-nav">
+
+    <a href="/admin">
+        <button class="edit-btn">
+            <i class="fa-solid fa-gauge"></i>
+            Dashboard
+        </button>
+    </a>
+
+    <a href="/orders">
+        <button class="edit-btn">
+            <i class="fa-solid fa-box"></i>
+            Orders
+        </button>
+    </a>
+
+    <a href="/kitchen">
+        <button class="edit-btn">
+            <i class="fa-solid fa-fire-burner"></i>
+            Kitchen
+        </button>
+    </a>
+
+    <a href="/inventory">
+        <button class="edit-btn">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            Inventory
+        </button>
+    </a>
+
+    <a href="/reports">
+        <button class="edit-btn">
+            <i class="fa-solid fa-chart-column"></i>
+            Reports
+        </button>
+    </a>
+
+    <a href="/customers">
+        <button class="edit-btn">
+            <i class="fa-solid fa-users"></i>
+            Customers
+        </button>
+    </a>
+
+    <a href="/">
+        <button class="edit-btn">
+            <i class="fa-solid fa-store"></i>
+            Customer Menu
+        </button>
+    </a>
+    <a href="/tables">
+    <button>Tables</button>
+</a>
+
+<a href="/settings">
+    <button>Settings</button>
+</a>
+
+<a href="/payments">
+    <button>Payments</button>
+</a>
+
+<a href="/track">
+    <button>Track Order</button>
+</a>
+
+</div>
+
+    
+
+
+</header>
+
+<!-- Dashboard -->
+
+<section class="dashboard">
+
+    <div class="dash-card">
+        <i class="fa-solid fa-utensils"></i>
+        <h2>{{ total_foods }}</h2>
+        <p>Total Foods</p>
+    </div>
+
+    <div class="dash-card">
+        <i class="fa-solid fa-layer-group"></i>
+        <h2>{{ total_categories }}</h2>
+        <p>Categories</p>
+    </div>
+
+    <div class="dash-card">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <h2>{{ total_orders }}</h2>
+        <p>Total Orders</p>
+    </div>
+
+    <div class="dash-card">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <h2>₹{{ revenue }}</h2>
+        <p>Total Revenue</p>
+    </div>
+
+    <div class="dash-card">
+        <i class="fa-solid fa-clock"></i>
+        <h2>{{ pending }}</h2>
+        <p>Pending Orders</p>
+    </div>
+
+    <div class="dash-card">
+        <i class="fa-solid fa-fire"></i>
+        <h2>{{ preparing }}</h2>
+        <p>Preparing</p>
+    </div>
+
+    <div class="dash-card">
+        <i class="fa-solid fa-circle-check"></i>
+        <h2>{{ ready }}</h2>
+        <p>Ready Orders</p>
+    </div>
+<section class="dashboard">
+
+    <div class="dash-card">
+
+        <i class="fa-solid fa-calendar-day"></i>
+
+        <h2>₹{{ today_revenue }}</h2>
+
+        <p>Today's Revenue</p>
+
+    </div>
+
+    <div class="dash-card">
+
+        <i class="fa-solid fa-receipt"></i>
+
+        <h2>{{ today_orders }}</h2>
+
+        <p>Today's Orders</p>
+
+    </div>
+
+    <div class="dash-card">
+
+        <i class="fa-solid fa-chart-line"></i>
+
+        <h2>₹{{ average_order }}</h2>
+
+        <p>Average Order</p>
+
+    </div>
+
+</section>
+</section>
+
+<section class="admin-summary">
+
+    <!-- Latest Orders -->
+
+    <div class="summary-box">
+
+        <h2>📦 Latest Orders</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Customer</th>
+
+                <th>Total</th>
+
+                <th>Status</th>
+
+            </tr>
+
+            {% for order in latest_orders %}
+
+            <tr>
+
+                <td>{{ order.customer_name }}</td>
+
+                <td>₹{{ order.order_total }}</td>
+
+                <td>{{ order.status }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <!-- Low Stock -->
+
+    <div class="summary-box">
+
+        <h2>⚠️ Low Stock</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Item</th>
+
+                <th>Qty</th>
+
+            </tr>
+
+            {% for item in low_stock %}
+
+            <tr>
+
+                <td>{{ item.item_name }}</td>
+
+                <td>{{ item.quantity }} {{ item.unit }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+    <!-- Top Selling -->
+
+    <div class="summary-box">
+
+        <h2>⭐ Top Selling Foods</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Food</th>
+
+                <th>Sold</th>
+
+            </tr>
+
+            {% for food in top_foods %}
+
+            <tr>
+
+                <td>{{ food.food_name }}</td>
+
+                <td>{{ food.total_sold }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</section>
+<!-- Main Section -->
+
+<section class="admin-container">
+
+    <!-- Add Food -->
+
+    <div class="admin-form">
+
+        <h2>
+            <i class="fa-solid fa-plus"></i>
+            Add New Food
+        </h2>
+
+        <form action="/add_food"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Food Name"
+                required>
+
+            <select
+                name="category"
+                required>
+
+                <option value="">Select Category</option>
+
+                <option>Pizza</option>
+                <option>Burger</option>
+                <option>Chicken</option>
+                <option>Rice</option>
+                <option>Drinks</option>
+                <option>Dessert</option>
+
+            </select>
+
+            <input
+                type="number"
+                name="price"
+                placeholder="Price"
+                required>
+
+            <input
+                type="file"
+                name="image"
+                required>
+
+            <button type="submit">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Food
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Food Table -->
+
+    <div class="admin-table">
+        <div style="margin:15px 0;">
+
+    <a href="/orders">
+
+        <button class="checkout">
+
+            📦 Manage Orders
+
+        </button>
+
+    </a>
+
+</div>
+
+        <h2>
+            <i class="fa-solid fa-bowl-food"></i>
+            Menu List
+        </h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for food in foods %}
+
+                <tr>
+
+                    <td>
+
+                        <img
+                        src="{{ url_for('static', filename='images/' + food.image) }}"
+                        width="80">
+
+                    </td>
+
+                    <td>{{ food.name }}</td>
+
+                    <td>{{ food.category }}</td>
+
+                    <td>₹{{ food.price }}</td>
+
+                    <td>
+
+                        <a href="/edit_food/{{ food.id }}">
+
+                            <button class="edit-btn">
+
+                                <i class="fa-solid fa-pen"></i>
+
+                                Edit
+
+                            </button>
+
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        <a href="/delete_food/{{ food.id }}"
+                           onclick="return confirm('Delete this food item?')">
+
+                            <button class="delete-btn">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                                Delete
+
+                            </button>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+</body>
+
+</html> 
